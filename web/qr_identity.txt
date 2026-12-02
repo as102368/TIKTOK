@@ -1,0 +1,30 @@
+(() => {
+ if (window.top!==window || location.origin!=='https://www.tiktok.com') return;
+ const token='__QR_TOKEN__';
+ let sent=false,working=false;
+ const parse=(doc,id)=>{try{return JSON.parse(doc.getElementById(id)?.textContent||'null')}catch{return null}};
+ const read=async()=>{
+  if(sent||working)return;
+  const scope=parse(document,'__UNIVERSAL_DATA_FOR_REHYDRATION__')?.__DEFAULT_SCOPE__;
+  const context=scope?.['webapp.app-context']||parse(document,'SIGI_STATE')?.AppContext?.appContext;
+  const user=context?.user;
+  if(!user || context.isLogin===false || context.isLoggedIn===false)return;
+  const uid=String(user.uid||user.userId||user.id||'');
+  const username=user.uniqueId||user.unique_id||'';
+  if(!/^\d{5,30}$/.test(uid)||!username)return;
+  working=true;
+  let profile=user,stats={},statsRead=false;
+  try{
+   const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),7000);
+   const response=await fetch('/@'+encodeURIComponent(username),{credentials:'same-origin',signal:controller.signal}).finally(()=>clearTimeout(timer));
+   if(response.ok){
+    const doc=new DOMParser().parseFromString(await response.text(),'text/html');
+    const info=parse(doc,'__UNIVERSAL_DATA_FOR_REHYDRATION__')?.__DEFAULT_SCOPE__?.['webapp.user-detail']?.userInfo;
+    if(info && String(info.user?.id||info.user?.uid)===uid){profile={...user,...info.user};stats=info.stats||{};statsRead=!!info.stats}
+   }
+  }catch{}
+  window.chrome.webview.postMessage(JSON.stringify({type:'tiktok-identity',token,UID:uid,Username:username,Name:profile.nickname||profile.nickName||username,StatsRead:statsRead,Avatar:profile.avatarThumb||profile.avatarMedium||'',Followers:Number(stats.followerCount||0),Following:Number(stats.followingCount||0),Likes:Number(stats.heartCount||stats.heart||0),Works:Number(stats.videoCount||0)}));
+  working=false;
+ };
+ setInterval(read,1200);addEventListener('DOMContentLoaded',read);read();
+})();

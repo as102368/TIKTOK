@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="matrix-capability" content="MATRIX_CAPABILITY">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-MATRIX_CAPABILITY'; style-src 'unsafe-inline'; img-src data: https:; media-src MATRIX_MEDIA_ORIGIN; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+  <title>TikTok Matrix</title>
+  <style><!-- MATRIX_CSS --></style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" data-nav="dashboard" href="#dashboard"><span class="brand-icon" aria-hidden="true">♪</span><span><b>TikTok Matrix</b><small>多账号运营工作台 · V4.3</small></span></a>
+      <nav id="navigation" aria-label="主导航"></nav>
+    </aside>
+    <header class="topbar">
+      <div class="search-area"><label class="global-search"><span id="search-icon"></span><input id="global-search" autocomplete="off" type="search" aria-label="搜索账号、视频和素材" placeholder="搜索账号、视频、任务或素材…"><kbd>Ctrl K</kbd></label><div id="search-results" class="search-results" hidden></div></div>
+      <div class="top-actions"><button class="btn sync-button" data-action="reloadWorkspace"><i></i> 本地工作区 <span id="sync-status">刷新</span></button><button class="btn icon-button notifications" data-action="openNotices" title="通知" aria-label="通知"><span id="notification-icon"></span><b id="notification-count" hidden></b></button><button class="btn top-settings" data-nav="settings" title="设置"><span class="user-icon">M</span> 工作区设置</button></div>
+    </header>
+    <main id="page" tabindex="-1"><p class="loading">正在读取本地工作区…</p></main>
+  </div>
+  <dialog id="modal" aria-labelledby="modal-title"><div class="modal-head"><h2 id="modal-title"></h2><button type="button" class="btn icon-button" data-action="closeModal" aria-label="关闭">×</button></div><div id="modal-body"></div></dialog>
+  <div id="toasts" role="status" aria-live="polite"></div>
+  <!-- MATRIX_JS -->
+</body>
+</html>

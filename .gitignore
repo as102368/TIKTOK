@@ -1,0 +1,35 @@
+# Locally installed runtime binaries and distribution archives
+/bin/
+/ClashVerge/
+/*.exe
+/*.zip
+/*.7z
+/*.tar.gz
+/dist/
+/target/
+/node_modules/
+
+# Account state and credentials
+/data.json
+/data-*.tmp
+/profiles/
+/qr-profiles/
+/matrix-ui/
+/mihomo-*/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+Cookies
+Cookies-journal
+cookies.json
+credentials.json
+
+# Editor / OS generated files
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+*.log
+*.tmp
